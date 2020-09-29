@@ -4,10 +4,18 @@
   - set main direction to Y
 ```
 //! Identifies a coordinate system where its origin is Origin,
-  //! and its "main Direction" and "X Direction" coordinates
-  //! Y = 1.0, X = Z =0.0 and X direction coordinates Z = 1.0, X = Y = 0.0
-  Standard_EXPORT static  const  gp_Ax2& ZOX() ;
+//! and its "main Direction" and "X Direction" coordinates
+//! Y = 1.0, X = Z =0.0 and X direction coordinates Z = 1.0, X = Y = 0.0
+Standard_EXPORT static  const  gp_Ax2& ZOX() ;
+
+const gp_Ax2&  gp::ZOX()
+{
+  static gp_Ax2 gp_ZOX(gp_Pnt(0,0,0),gp_Dir(0,1,0),gp_Dir(0,0,1));
+  return gp_ZOX;
+}
+BRepPrimAPI_MakeCylinder cylinder(gp::ZOX(), radius, height, angle * M_PI / 180.0);
 ```
+
 - Paracraft uses a **left-handed** coordinate system 
 
 
